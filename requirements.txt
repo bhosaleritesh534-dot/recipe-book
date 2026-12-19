@@ -1,4 +1,9 @@
-Django>=4.2
+Django>=5.2,<5.3
 Pillow
 bcrypt
-# mysqlclient    # only if you use MySQL
+gunicorn
+whitenoise
+# for MySQL on your own computer only:
+# pymysql
+# cryptography
+

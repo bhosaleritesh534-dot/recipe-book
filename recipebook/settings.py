@@ -1,11 +1,14 @@
-import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+import os
+
+# MySQL (Workbench) on your computer: set USE_MYSQL = True. Online host: keep False.
 USE_MYSQL = False
 
-# On your computer these variables don't exist, so LOCAL is True.
+# Your computer: DJANGO_LOCAL is not set, so LOCAL is True.
+# Render / PythonAnywhere: set the environment variable DJANGO_LOCAL=0.
 LOCAL = os.environ.get("DJANGO_LOCAL", "1") == "1"
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-key-not-secret")
@@ -15,7 +18,10 @@ if LOCAL:
     ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
 else:
     DEBUG = False
-    ALLOWED_HOSTS = [os.environ.get("DJANGO_HOST", "")]
+    HOST = os.environ.get("DJANGO_HOST", "")          # e.g. recipebook.onrender.com
+    ALLOWED_HOSTS = [HOST] if HOST else []
+    CSRF_TRUSTED_ORIGINS = ["https://" + HOST] if HOST else []
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")  # host sits behind a proxy
 
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
@@ -27,6 +33,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",   # serves CSS/JS when DEBUG is False
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
