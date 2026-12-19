@@ -1,0 +1,50 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title|default:"Recipe Book" }} | Recipe Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="{% url 'main' %}" aria-label="Recipe Book home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="2"  y="4" width="6" height="20" rx="3" fill="#2b6a4d"/>
+        <rect x="11" y="4" width="6" height="20" rx="3" fill="#e3a21a"/>
+        <rect x="20" y="4" width="6" height="20" rx="3" fill="#c2432b"/>
+      </svg>
+      <span>Recipe Book</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      {% if nav == 'user' %}
+        <a href="{% url 'u_home' %}">Recipes</a>
+        <span class="nav-user">{{ request.session.user_login }}</span>
+        <a class="btn btn-ghost btn-sm" href="{% url 'u_logout' %}">Log out</a>
+      {% elif nav == 'admin' %}
+        <a href="{% url 'a_home' %}">Dashboard</a>
+        {# <a href="#">Users</a> <a href="#">Downloads</a>  - add when you convert a_users.php / a_downloads.php #}
+        <a href="{% url 'rform' %}">Add recipe</a>
+        <a class="btn btn-ghost btn-sm" href="{% url 'a_logout' %}">Log out</a>
+      {% else %}
+        <a href="{% url 'main' %}">Home</a>
+        <a class="btn btn-ghost btn-sm" href="{% url 'login' %}">Sign in</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap main {% block main_class %}{% endblock %}">
+{% for m in messages %}<div class="alert alert-{{ m.tags }}" role="alert">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">Recipe Book: South Indian, Punjabi and Maharashtrian recipes in one place.</div>
+</footer>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth">
+  <div class="card">
+    <h1 data-text-user="Welcome back" data-text-admin="Admin sign in">{% if role == 'admin' %}Admin sign in{% else %}Welcome back{% endif %}</h1>
+    <p class="sub" data-text-user="Sign in to search and read recipes." data-text-admin="Sign in to add and manage recipes.">{% if role == 'admin' %}Sign in to add and manage recipes.{% else %}Sign in to search and read recipes.{% endif %}</p>
+
+    {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+
+    <form action="{% url 'login' %}" method="POST" data-busy="Signing in...">
+      {% csrf_token %}
+      <div class="role-switch" role="radiogroup" aria-label="Sign in as">
+        <input type="radio" name="role" id="role-user" value="user" data-role-radio {% if role == 'user' %}checked{% endif %}>
+        <label for="role-user">User</label>
+        <input type="radio" name="role" id="role-admin" value="admin" data-role-radio {% if role == 'admin' %}checked{% endif %}>
+        <label for="role-admin">Admin</label>
+      </div>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" value="{{ myusername }}" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" name="password" id="password" autocomplete="current-password" required>
+          <button type="button" class="toggle-pass" data-toggle-pass="password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        <a class="btn btn-ghost" href="{% url 'main' %}">Back</a>
+      </div>
+    </form>
+    <p class="form-foot" data-user-only {% if role == 'admin' %}hidden{% endif %}>New here? <a href="{% url 'user_form' %}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

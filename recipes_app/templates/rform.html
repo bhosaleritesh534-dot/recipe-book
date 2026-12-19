@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth">
+  <div class="card">
+    <h1>Add a recipe</h1>
+    <p class="sub">Upload the recipe PDF and a photo of the dish. Users will be able to find it by name and cuisine.</p>
+
+    <form action="{% url 'rform_in' %}" method="POST" enctype="multipart/form-data" data-busy="Uploading...">
+      {% csrf_token %}
+      <div class="field">
+        <label for="rname">Recipe name</label>
+        <input type="text" name="rname" id="rname" maxlength="120" required autofocus>
+      </div>
+      <div class="field">
+        <label for="rtype">Cuisine</label>
+        <select name="rtype" id="rtype" required>
+          <option value="">Choose a cuisine</option>
+          {% for c in cuisines %}<option value="{{ c.value }}">{{ c.label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="rimg">Recipe image</label>
+        <div class="file-drop">
+          <input type="file" name="rimg" id="rimg" accept="image/jpeg,image/png,image/webp" data-file-input data-preview="rimg-preview" required>
+          <span class="file-name" data-file-name="rimg">No image chosen</span>
+        </div>
+        <img id="rimg-preview" class="img-preview" alt="Preview of the chosen image" hidden>
+        <div class="hint">JPG, PNG or WebP, up to 3 MB.</div>
+      </div>
+      <div class="field">
+        <label for="rfile">Recipe PDF</label>
+        <div class="file-drop">
+          <input type="file" name="rfile" id="rfile" accept="application/pdf" data-file-input required>
+          <span class="file-name" data-file-name="rfile">No file chosen</span>
+        </div>
+        <div class="hint">PDF only, up to 10 MB.</div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-block">Save recipe</button>
+        <a class="btn btn-ghost" href="{% url 'a_home' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

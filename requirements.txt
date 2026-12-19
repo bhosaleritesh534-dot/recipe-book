@@ -1,0 +1,4 @@
+Django>=4.2
+Pillow
+bcrypt
+# mysqlclient    # only if you use MySQL

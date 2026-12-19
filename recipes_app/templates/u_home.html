@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Find a recipe</h1>
+    <p>Hello, {{ request.session.user_login }}. What are you cooking today?</p>
+  </div>
+</div>
+
+<form class="search-bar" action="{% url 'u_home' %}" method="GET" role="search">
+  {% if type %}<input type="hidden" name="type" value="{{ type }}">{% endif %}
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by dish name, for example dosa" aria-label="Search recipes">
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<div class="chips" role="group" aria-label="Filter by cuisine">
+  {% for c in chips %}
+    <a class="chip" href="{{ c.url }}" {% if c.active %}aria-current="true"{% endif %}>{{ c.label }}</a>
+  {% endfor %}
+</div>
+
+{% if not recipes %}
+  <div class="empty">
+    <h2>No recipes found</h2>
+    <p>
+      {% if q %}Nothing matches &ldquo;{{ q }}&rdquo;. Check the spelling or try a shorter word.
+      {% else %}No recipes have been added for this cuisine yet.{% endif %}
+    </p>
+    <a class="btn btn-secondary" href="{% url 'u_home' %}">Clear search</a>
+  </div>
+{% else %}
+  <p class="result-info">{{ count }} recipe{{ count|pluralize }}{% if q %} for &ldquo;{{ q }}&rdquo;{% endif %}</p>
+  <div class="recipe-grid">
+    {% for r in recipes %}
+      <article class="recipe-card {{ r.cls }}">
+        <div class="recipe-photo{% if not r.r_img %} recipe-photo-empty{% endif %}">
+          {% if r.r_img %}<img src="{% get_media_prefix %}img/{{ r.r_img|urlencode }}" alt="{{ r.r_name }}" loading="lazy">{% endif %}
+        </div>
+        <span class="tag tag-{{ r.cls }}">{{ r.label }}</span>
+        <h3>{{ r.r_name }}</h3>
+        <div class="card-actions">
+          <a class="btn btn-secondary btn-sm" href="{% url 'view' %}?view={{ r.r_file|urlencode }}" target="_blank" rel="noopener">Open recipe</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth">
+  <div class="card">
+    <h1>Create your account</h1>
+    <p class="sub">Free to join. You will be able to search every recipe.</p>
+
+    <form action="{% url 'u_insert' %}" method="POST" data-busy="Creating account...">
+      {% csrf_token %}
+      <div class="field">
+        <label for="uname">Username</label>
+        <input type="text" name="uname" id="uname" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="ucont">Contact number</label>
+        <input type="text" name="ucont" id="ucont" inputmode="tel" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label for="uemail">Email</label>
+        <input type="email" name="uemail" id="uemail" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="upass">Password</label>
+        <div class="input-wrap">
+          <input type="password" name="upass" id="upass" minlength="6" autocomplete="new-password" required>
+          <button type="button" class="toggle-pass" data-toggle-pass="upass" aria-pressed="false">Show</button>
+        </div>
+        <div class="hint">At least 6 characters.</div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        <a class="btn btn-ghost" href="{% url 'login' %}">login</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

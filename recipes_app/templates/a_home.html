@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Signed in as {{ request.session.admin_login }}.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'rform' %}">Add recipe</a>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="num">{{ total }}</div>
+    <div class="label">Total recipes</div>
+  </div>
+  {% for s in stats %}
+    <div class="stat {{ s.class }}">
+      <div class="num">{{ s.count }}</div>
+      <div class="label">{{ s.label }}</div>
+    </div>
+  {% endfor %}
+</div>
+
+<h2>All recipes</h2>
+{% if not recipes %}
+  <div class="empty">
+    <h2>No recipes yet</h2>
+    <p>Upload your first recipe PDF to get started.</p>
+    <a class="btn btn-primary" href="{% url 'rform' %}">Add recipe</a>
+  </div>
+{% else %}
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Recipe</th><th>Cuisine</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for r in recipes %}
+          <tr>
+            <td>{{ r.r_name }}</td>
+            <td><span class="tag tag-{{ r.cls }}">{{ r.label }}</span></td>
+            <td>
+              <div class="row-actions">
+                <a class="btn btn-secondary btn-sm" href="{% url 'view' %}?view={{ r.r_file|urlencode }}">View</a>
+                <form action="{% url 'a_delete' %}" method="POST" data-confirm="Delete &quot;{{ r.r_name }}&quot;? This also removes its PDF and cannot be undone.">
+                  {% csrf_token %}
+                  <input type="hidden" name="id" value="{{ r.r_id }}">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}
